@@ -1,0 +1,10 @@
+:root {
+  --color-background: #101010;
+  --color-surface: #181818;
+  --color-text: #f5f5f5;
+  --color-text-secondary: #a3a3a3;
+  --color-border: #333333;
+
+  --font-family-base: 'Manrope Variable', Arial, sans-serif;
+  --line-height-base: 1.5;
+}

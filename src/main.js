@@ -1,4 +1,5 @@
 import '@fontsource-variable/manrope/wght.css';
+import './styles/tokens.css';
 import './style.css';
 
 const playerList = document.querySelector('#player-list');
