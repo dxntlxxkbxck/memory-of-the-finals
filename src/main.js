@@ -2,7 +2,7 @@ import '@fontsource-variable/manrope/wght.css';
 import './styles/tokens.css';
 import './style.css';
 
-import { renderPlayers } from './ui.js';
+import {renderPlayers} from './ui.js';
 
 const playerList = document.querySelector('#player-list');
 const playerForm = document.querySelector('#player-form');
