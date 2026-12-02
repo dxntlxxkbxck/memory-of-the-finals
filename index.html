@@ -14,6 +14,23 @@
 
       <section aria-labelledby="players-title">
         <h2 id="players-title">Игроки</h2>
+        <!-- форма добавления игрока -->
+        <form id="player-form" class="player-form">
+          <div class="form-field">
+            <label for="player-nickname">Ник игрока</label>
+            <input
+              id="player-nickname"
+              name="nickname"
+              type="text"
+              maxlength="64"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <button class="button" type="submit">Добавить игрока</button>
+        </form>
+
         <ul id="player-list" class="player-list"></ul>
       </section>
     </main>

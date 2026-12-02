@@ -1,3 +1,4 @@
+/* база */
 * {
   box-sizing: border-box;
 }
@@ -10,6 +11,7 @@ body {
   background-color: var(--color-background);
 }
 
+/* каркас */
 .app {
   width: 100%;
   max-width: 960px;
@@ -37,6 +39,7 @@ h2 {
   font-size: 20px;
 }
 
+/* список игроков и пустое состояние */
 .player-list {
   margin: 0;
   padding: 0;
@@ -47,4 +50,40 @@ h2 {
   padding: 24px 0;
   border-top: 1px solid var(--color-border);
   color: var(--color-text-secondary);
+}
+
+/* форма добавления игрока */
+.player-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.form-field {
+  display: grid;
+  gap:8px;
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+/* поля и кнопки */
+input,
+button {
+  font: inherit;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+}
+
+.button {
+  padding: 10px 16px;
 }
