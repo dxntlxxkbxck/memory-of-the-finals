@@ -1,4 +1,22 @@
 import {app, BrowserWindow} from 'electron';
+import {fileURLToPath} from 'node:url';
+import {createPlayersStore} from '../shared/players';
+
+const APP_ORIGIN = 'http://127.0.0.1:5173';
+const playersStore = createPlayersStore();
+
+// принимает запросы от основной страницы приложения
+function checkSender(event) {
+    const frame = event.senderFrame;
+
+    if (
+        !frame ||
+        frame !== event.senderFrame ||
+        new URL(frame.url).origin !== APP_ORIGIN
+    ) {
+        throw new Error('Источник запроса sixseven');
+    }
+}
 
 // создаем окно
 app.whenReady().then(async () => {
