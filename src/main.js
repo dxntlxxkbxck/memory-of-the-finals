@@ -1,6 +1,7 @@
 import '@fontsource-variable/manrope/wght.css';
 import './styles/tokens.css';
 import './style.css';
+import './styles/overlay.css';
 
 import {renderPlayers} from './ui.js';
 import {createPlayersStore} from '../shared/players.js';
