@@ -1,6 +1,6 @@
-import {app, BrowserWindow} from 'electron';
+import {app, BrowserWindow, ipcMain} from 'electron';
 import {fileURLToPath} from 'node:url';
-import {createPlayersStore} from '../shared/players';
+import {createPlayersStore} from '../shared/players.js';
 
 const APP_ORIGIN = 'http://127.0.0.1:5173';
 const playersStore = createPlayersStore();
@@ -11,7 +11,7 @@ function checkSender(event) {
 
     if (
         !frame ||
-        frame !== event.senderFrame ||
+        frame !== event.sender.mainFrame ||
         new URL(frame.url).origin !== APP_ORIGIN
     ) {
         throw new Error('Источник запроса sixseven');
