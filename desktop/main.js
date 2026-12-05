@@ -45,6 +45,7 @@ app.whenReady().then(async () => {
         show: false,
         autoHideMenuBar: true,
         webPreferences: {
+            preload: fileURLToPath(new URL('./preload.cjs', import.meta.url)),
             nodeIntegration: false,
             contextIsolation: true,
             sandbox: true,
