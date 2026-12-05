@@ -20,6 +20,25 @@ function checkSender(event) {
 
 // создаем окно
 app.whenReady().then(async () => {
+    ipcMain.handle('players:get', (event) => {
+        checkSender(event);
+        return playersStore.getPlayers();
+    });
+
+    ipcMain.handle('players:add', (event, nickname) => {
+        checkSender(event);
+        return playersStore.addPlayer(nickname);
+    });
+
+    // обновляем список на всех окнах
+    playersStore.subscribe((players) => {
+        for (const window of BrowserWindow.getAllWindows()) {
+            if (!window.webContents.isDestroyed()) {
+                window.webContents.send('players:changed', players);
+            }
+        }
+    });
+
     const panelWindow = new BrowserWindow({
         width: 1100,
         height: 760,
