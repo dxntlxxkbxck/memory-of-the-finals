@@ -4,6 +4,9 @@ import './style.css';
 
 import {renderPlayers} from './ui.js';
 import {createPlayersStore} from '../shared/players.js';
+import {applyViewMode} from './view-mode.js';
+
+applyViewMode();
 
 const playerList = document.querySelector('#player-list');
 const playerForm = document.querySelector('#player-form');
